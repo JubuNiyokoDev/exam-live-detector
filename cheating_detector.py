@@ -13,7 +13,7 @@ A violation must last > HOLD_SECONDS before the alarm fires,
 so a quick glance does not trigger it.
 
 Install:
-    pip install opencv-python mediapipe==0.10.11 protobuf==4.25.3 numpy pygame
+    pip install -r requirements.txt
 
 Keys:  C = recalibrate | R = reset score | Q / ESC = quit
 """

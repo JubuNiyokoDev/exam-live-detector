@@ -21,7 +21,7 @@ all inside a neon sci-fi dashboard.
 
 ## Requirements
 
-- Python 3.8 - 3.11 (MediaPipe 0.10.11 does not support newer Python versions)
+- Python 3.9 - 3.12
 - A webcam
 
 ## Installation
@@ -37,7 +37,7 @@ pip install -r requirements.txt
 ## Run
 
 ```bash
-python cheating_detector_v2.py
+python cheating_detector.py
 ```
 
 Sit in front of the camera and look at your screen normally for about 2 seconds
@@ -54,7 +54,7 @@ while it calibrates.
 
 ## Settings
 
-Edit the constants at the top of `cheating_detector_v2.py`:
+Edit the constants at the top of `cheating_detector.py`:
 
 | Setting | Meaning |
 |---------|---------|
@@ -86,8 +86,10 @@ with your calibrated baseline. When one goes past its limit for longer than
 
 ## Troubleshooting
 
-- **`module 'mediapipe' has no attribute 'solutions'`**: install the pinned version
-  with `pip install mediapipe==0.10.11`.
+- **`module 'mediapipe' has no attribute 'solutions'`**: you installed MediaPipe 0.10.30+ or 1.x.
+  Re-run `pip install -r requirements.txt` (this project needs the 0.10.21 pin).
+- **`No matching distribution found for mediapipe`**: the pin no longer matches your Python.
+  Use Python 3.9 - 3.12, and make sure the venv is activated first.
 - **Camera not opening:** change `CAMERA_INDEX`, or close other apps using the webcam.
 - **No beep:** install pygame (`pip install pygame`). On Windows it falls back to `winsound`.
 - **Too many false alarms:** raise the `*_LIMIT` values or `HOLD_SECONDS`.
